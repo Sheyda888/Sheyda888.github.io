@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Samir's December Calendar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #9be7ff, #e0ffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffffee;
+      border-radius: 32px;
+      padding: 24px 18px 32px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .card-header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .card-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+
+    .card-header p {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .day-btn {
+      position: relative;
+      border: none;
+      border-radius: 20px;
+      padding: 16px 8px;
+      background: radial-gradient(circle at top left, #ffb6d9, #ff7fb4);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .day-btn span {
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .day-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px rgba(233, 30, 99, 0.4);
+    }
+
+    .day-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 8px 18px rgba(233, 30, 99, 0.35);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .footer span {
+      font-size: 1.1rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 18px 18px;
+      position: relative;
+      animation: pop 0.18s ease-out;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      border: none;
+      background: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      text-align: center;
+      font-weight: 700;
+      color: #e91e63;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .modal-img {
+      width: 100%;
+      border-radius: 18px;
+      margin-bottom: 10px;
+      object-fit: cover;
+      max-height: 260px;
+    }
+
+    .modal-text {
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.7;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    @media (min-width: 520px) {
+      .card {
+        padding: 28px 32px 36px;
+      }
+
+      .card-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .grid {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <h1>Romantic December Calendar</h1>
+      <h2>for my love Samir 💌</h2>
+      <p>
+        Every day from 2 to 23 December, tap the number to open
+        a little photo and a message, only for your heart. ✨
+      </p>
+    </div>
+
+    <div class="grid">
+      <!-- only 2..23 -->
+      <button class="day-btn" data-day="2"><span>♡</span>2</button>
+      <button class="day-btn" data-day="3"><span>♡</span>3</button>
+      <button class="day-btn" data-day="4"><span>♡</span>4</button>
+
+      <button class="day-btn" data-day="5"><span>♡</span>5</button>
+      <button class="day-btn" data-day="6"><span>♡</span>6</button>
+      <button class="day-btn" data-day="7"><span>♡</span>7</button>
+
+      <button class="day-btn" data-day="8"><span>♡</span>8</button>
+      <button class="day-btn" data-day="9"><span>♡</span>9</button>
+      <button class="day-btn" data-day="10"><span>♡</span>10</button>
+
+      <button class="day-btn" data-day="11"><span>♡</span>11</button>
+      <button class="day-btn" data-day="12"><span>♡</span>12</button>
+      <button class="day-btn" data-day="13"><span>♡</span>13</button>
+
+      <button class="day-btn" data-day="14"><span>♡</span>14</button>
+      <button class="day-btn" data-day="15"><span>♡</span>15</button>
+      <button class="day-btn" data-day="16"><span>♡</span>16</button>
+
+      <button class="day-btn" data-day="17"><span>♡</span>17</button>
+      <button class="day-btn" data-day="18"><span>♡</span>18</button>
+      <button class="day-btn" data-day="19"><span>♡</span>19</button>
+
+      <button class="day-btn" data-day="20"><span>♡</span>20</button>
+      <button class="day-btn" data-day="21"><span>♡</span>21</button>
+      <button class="day-btn" data-day="22"><span>♡</span>22</button>
+
+      <button class="day-btn" data-day="23"><span>♡</span>23</button>
+    </div>
+
+    <div class="footer">
+      made with a lot of love for you, Samir 💖
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-title" id="modalTitle"></div>
+      <img id="modalImg" class="modal-img" src="" alt="Day image" />
+      <div class="modal-text" id="modalText"></div>
+    </div>
+  </div>
+
+  <script>
+    // متن‌ها و آدرس عکس‌ها – اسم فایل‌ها را بعداً مطابق عکس‌هایی که آپلود می‌کنی تنظیم کن
+    const days = {
+      2: {
+        title: "Day 2 – My hardworking doctor",
+        img: "day2.jpg",
+        text:
+          "My dear Samir,\nFirst of all I want you to know how proud I am of you and how deeply I love you. I see all your hard work and I appreciate every single bit of it. 🤍"
+      },
+      3: {
+        title: "Day 3 – Your smile and hers",
+        img: "day3.jpg",
+        text:
+          "My love, your smile is the light of my life.\nPlease promise me you will always stay happy and keep smiling for me. 💕"
+      },
+      4: {
+        title: "Day 4 – Do you know how much?",
+        img: "day4.jpg",
+        text:
+          "You have no idea how much I love you, my dear.\nWhen I look at you, you can literally see my heart shining in my eyes. 💓"
+      },
+      5: {
+        title: "Day 5 – Birthday boy",
+        img: "day5.jpg",
+        text:
+          "Samir, I love the calendar only because of your birthday.\nThat date is the day my breath started in this world. 🎂❤️"
+      },
+      6: {
+        title: "Day 6 – Tasty love",
+        img: "day6.jpg",
+        text:
+          "For me, you are as colorful and delicious as this picture I love.\nThis is how I try to explain my love for you, so you can feel it better, my dear. 😂😍🤍"
+      },
+      7: {
+        title: "Day 7 – Every detail",
+        img: "day7.jpg",
+        text:
+          "You are so precious to me.\nI know every part of you by heart and I notice even the smallest change.\nBut no matter what, every version of you is beautiful in my eyes, my soul. ✨"
+      },
+      8: {
+        title: "Day 8 – With you / without you",
+        img: "day8.jpg",
+        text:
+          "Your presence in my life is like a blooming tree full of flowers.\nYour absence is like a dry, lifeless tree.\nPlease stay my spring forever. 🥺💕"
+      },
+      9: {
+        title: "Day 9 – All of me is you",
+        img: "day9.jpg",
+        text:
+          "All of my mind, my eyes and my heart are filled with love for you.\nI can’t see anything but you, my man. ❤️"
+      },
+      10: {
+        title: "Day 10 – Any excuse to celebrate you",
+        img: "day10.jpg",
+        text:
+          "I keep searching the calendar for any occasion just to congratulate you.\nAll of these are just excuses to show you my love again and again. 💌"
+      },
+      11: {
+        title: "Day 11 – When I see you in my dreams",
+        img: "day11.jpg",
+        text:
+          "Do you know what it feels like to see you in my dreams at night?\nDo you know how beautiful that feeling is, my sweet Samir? 🌙❤️"
+      },
+      12: {
+        title: "Day 12 – Good morning, good night",
+        img: "day12.jpg",
+        text:
+          "My motivation every day is to tell you good morning and good night.\nYou are the only special ‘S’ in my life – my Samir. 🥰"
+      },
+      13: {
+        title: "Day 13 – My moon",
+        img: "day13.jpg",
+        text:
+          "Have you ever looked at the moon and remembered just one person?\nFor me, in this life, that moon is you. 🌙💖"
+      },
+      14: {
+        title: "Day 14 – Screenshot addiction",
+        img: "day14.jpg",
+        text:
+          "Sometimes I take screenshots to send you later…\nThen I see your face in the corner and my heart melts.\nWhy are you so photogenic and beautiful, my love? 💋😍"
+      },
+      15: {
+        title: "Day 15 – I read your eyes",
+        img: "day15.jpg",
+        text:
+          "Samir, I’m so happy that I can read your feelings through your eyes.\nI love you, my dear. 🤍"
+      },
+      16: {
+        title: "Day 16 – Thank you for your effort",
+        img: "day16.jpg",
+        text:
+          "Thank you for working so hard for our life and our future.\nI see your effort and I am so grateful for you. 💪❤️"
+      },
+      17: {
+        title: "Day 17 – My favourite person to tell everything",
+        img: "day17.jpg",
+        text:
+          "I love that you are the first person I want to tell about every little thing in my life and every piece of news.\nYou’re my safe place. 💋"
+      },
+      18: {
+        title: "Day 18 – I want to bite you 😅",
+        img: "day18.jpg",
+        text:
+          "Sometimes I just wish I could bite you and then hug you so, so tight.\nThat’s how much I miss you, my love. 💓🫠"
+      },
+      19: {
+        title: "Day 19 – Your dimples",
+        img: "day19.jpg",
+        text:
+          "I swear I want to move into your cheek dimples and live there.\nMy Samir, you’re too cute. 🥹💕"
+      },
+      20: {
+        title: "Day 20 – Proud of all of you",
+        img: "day20.jpg",
+        text:
+          "I adore every part of you and I’m proud of the man you are.\nMy amazing man. ❤️"
+      },
+      21: {
+        title: "Day 21 – Different from everyone",
+        img: "day21.jpg",
+        text:
+          "Samir, in short: you are so different from everyone else for me.\nThat’s why I love you so much, my special one. 🌷"
+      },
+      22: {
+        title: "Day 22 – Always in my mind",
+        img: "day22.jpg",
+        text:
+          "I want you to know that I think about you everywhere and all the time.\nAnyone who loves me also loves you, because you live inside my heart. ❄️❤️"
+      },
+      23: {
+        title: "Day 23 – The only thing that matters",
+        img: "day23.jpg",
+        text:
+          "In the end, the only thing that really matters is that you know this:\nI love you. That’s all. 🤍"
+      }
+    };
+
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalImg = document.getElementById("modalImg");
+    const modalText = document.getElementById("modalText");
+    const modalClose = document.getElementById("modalClose");
+
+    document.querySelectorAll(".day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const day = btn.dataset.day;
+        const data = days[day];
+        if (!data) return;
+        modalTitle.textContent = data.title;
+        modalImg.src = data.img;      // بعداً اسم فایل‌ها را درست کن
+        modalText.textContent = data.text;
+        backdrop.classList.add("show");
+      });
+    });
+
+    modalClose.addEventListener("click", () => {
+      backdrop.classList.remove("show");
+    });
+
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) backdrop.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
